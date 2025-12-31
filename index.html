@@ -1,0 +1,192 @@
+// RESET PAGE
+document.body.innerHTML = "";
+document.body.style.margin = "0";
+document.body.style.fontFamily = "Segoe UI, sans-serif";
+document.body.style.background = "linear-gradient(135deg,#f5f7ff,#eef1ff)";
+
+// ================= HEADER =================
+const header = document.createElement("header");
+header.textContent = "My JavaScript Website";
+Object.assign(header.style,{
+  background: "linear-gradient(90deg,#6a11cb,#2575fc)",
+  color: "white",
+  padding: "18px",
+  fontSize: "26px",
+  textAlign: "center",
+  letterSpacing: "1px"
+});
+document.body.appendChild(header);
+
+// ================= TOP NAV =================
+const navTop = document.createElement("nav");
+Object.assign(navTop.style,{
+  display:"flex",
+  justifyContent:"center",
+  gap:"30px",
+  padding:"14px",
+  background:"#ffffff",
+  boxShadow:"0 4px 10px rgba(0,0,0,.1)",
+  position:"sticky",
+  top:"0",
+  zIndex:"10"
+});
+
+const pages = ["HOME","SERVICE","ABOUT US","CONTACT US"];
+const navTopLinks = [];
+const sections = {};
+
+pages.forEach(p=>{
+  const a = document.createElement("a");
+  a.textContent = p;
+  a.href="#";
+  Object.assign(a.style,{
+    color:"#333",
+    textDecoration:"none",
+    fontWeight:"600",
+    padding:"6px 14px",
+    borderRadius:"20px",
+    transition:"all .3s"
+  });
+
+  a.onmouseover=()=>a.style.background="#6a11cb",a.style.color="white";
+  a.onmouseout=()=>!a.classList.contains("active")&&(a.style.background="transparent",a.style.color="#333");
+
+  navTop.appendChild(a);
+  navTopLinks.push(a);
+});
+document.body.appendChild(navTop);
+
+// ================= SIDE NAV =================
+const sideNav = document.createElement("aside");
+Object.assign(sideNav.style,{
+  width:"190px",
+  position:"fixed",
+  top:"110px",
+  left:"0",
+  height:"100%",
+  background:"linear-gradient(180deg,#2575fc,#6a11cb)",
+  padding:"20px",
+  boxSizing:"border-box"
+});
+
+const sideLinks=[];
+pages.forEach(p=>{
+  const a=document.createElement("a");
+  a.textContent=p;
+  a.href="#";
+  Object.assign(a.style,{
+    display:"block",
+    color:"white",
+    textAlign:"center",
+    margin:"10px 0",
+    padding:"10px",
+    borderRadius:"10px",
+    textDecoration:"none",
+    transition:"all .3s"
+  });
+  a.onmouseover=()=>a.style.background="rgba(255,255,255,.2)";
+  a.onmouseout=()=>!a.classList.contains("active")&&(a.style.background="transparent");
+
+  sideNav.appendChild(a);
+  sideLinks.push(a);
+});
+document.body.appendChild(sideNav);
+
+// ================= MAIN =================
+const main=document.createElement("main");
+Object.assign(main.style,{
+  marginLeft:"210px",
+  padding:"30px",
+  minHeight:"100vh",
+  animation:"fade .6s"
+});
+document.body.appendChild(main);
+
+// ================= SECTIONS =================
+function sectionTemplate(title,content){
+  const s=document.createElement("section");
+  s.style.display="none";
+  s.innerHTML=`
+    <h2 style="color:#2575fc">${title}</h2>
+    <p style="font-size:16px;line-height:1.6">${content}</p>
+  `;
+  return s;
+}
+
+sections.home = sectionTemplate("Welcome Home","This is a pure JavaScript website with animations.");
+sections.service = sectionTemplate("Our Services","Web Development, ICT Training & Consultancy.");
+sections["about us"] = sectionTemplate("About Us","We build modern applications using JavaScript only.");
+
+const contact=document.createElement("section");
+contact.style.display="none";
+contact.innerHTML=`
+<h2 style="color:#2575fc">Contact Us</h2>
+<form style="width:320px;display:flex;flex-direction:column;gap:12px">
+<input placeholder="Name" required style="padding:10px;border-radius:8px;border:1px solid #ccc">
+<input type="email" placeholder="Email" required style="padding:10px;border-radius:8px;border:1px solid #ccc">
+<textarea rows="4" placeholder="Message" required style="padding:10px;border-radius:8px;border:1px solid #ccc"></textarea>
+<button style="padding:12px;border:none;border-radius:20px;background:#6a11cb;color:white;font-size:16px;cursor:pointer;transition:.3s">
+Send
+</button>
+</form>
+`;
+contact.querySelector("button").onmouseover=e=>e.target.style.background="#2575fc";
+contact.querySelector("button").onmouseout=e=>e.target.style.background="#6a11cb";
+contact.querySelector("form").onsubmit=e=>{
+  e.preventDefault();
+  alert("Message Sent Successfully");
+  e.target.reset();
+};
+sections["contact us"]=contact;
+
+Object.values(sections).forEach(s=>main.appendChild(s));
+
+// ================= NAV LOGIC =================
+function clearActive(){
+  [...navTopLinks,...sideLinks].forEach(l=>{
+    l.classList.remove("active");
+    l.style.background="transparent";
+    l.style.color=l.parentElement===navTop?"#333":"white";
+  });
+}
+function show(key){
+  Object.entries(sections).forEach(([k,s])=>{
+    s.style.display=k===key?"block":"none";
+    s.style.animation="fade .5s";
+  });
+  clearActive();
+  [...navTopLinks,...sideLinks].forEach(l=>{
+    if(l.textContent.toLowerCase()===key){
+      l.classList.add("active");
+      l.style.background="#6a11cb";
+      l.style.color="white";
+    }
+  });
+}
+navTopLinks.forEach(l=>l.onclick=e=>{e.preventDefault();show(l.textContent.toLowerCase())});
+sideLinks.forEach(l=>l.onclick=e=>{e.preventDefault();show(l.textContent.toLowerCase())});
+show("home");
+
+// ================= FOOTER =================
+const footer=document.createElement("footer");
+Object.assign(footer.style,{
+  position:"fixed",
+  bottom:"0",
+  left:"210px",
+  right:"0",
+  background:"#111",
+  color:"#ccc",
+  padding:"10px",
+  textAlign:"center"
+});
+footer.textContent="Prepared by Aisha Omer";
+document.body.appendChild(footer);
+
+// ================= ANIMATION =================
+const style=document.createElement("style");
+style.textContent=`
+@keyframes fade{
+  from{opacity:0;transform:translateY(10px)}
+  to{opacity:1;transform:translateY(0)}
+}`;
+document.head.appendChild(style);
